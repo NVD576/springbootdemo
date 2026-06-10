@@ -8,12 +8,15 @@ import org.springframework.web.bind.annotation.RestController;
 import com.duc.demo.model.GameState;
 import com.duc.demo.service.GameService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
+@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 
 public class GameController {
 
-  private GameService service;
+  private final GameService service;
 
   @GetMapping("/game")
   public GameState getGame() {
